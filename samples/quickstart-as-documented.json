@@ -1,0 +1,38 @@
+{
+  "_note": "https://space-ocr.com/ja/docs の「5分クイックスタート」に記載されている curl を一字も変えずに実行した結果（2026-08-19実測）。HTTP 400。",
+  "_request": {
+    "image": "https://space-ocr.com/samples/two-receipts.jpg",
+    "imageType": "url",
+    "fields": [
+      {
+        "name": "store_name"
+      },
+      {
+        "name": "total"
+      }
+    ]
+  },
+  "_billing": "課金なし。実行前後で free.used 5→5 / balance 2000→2000 を GET /amount で確認済み",
+  "_http_status": 400,
+  "response": {
+    "error": {
+      "code": "validation_failed",
+      "message": "request body validation failed",
+      "requestId": "req_msz3yk5a_debc01"
+    },
+    "details": {
+      "issues": [
+        {
+          "path": "fields.0.type",
+          "code": "invalid_type",
+          "message": "Required"
+        },
+        {
+          "path": "fields.1.type",
+          "code": "invalid_type",
+          "message": "Required"
+        }
+      ]
+    }
+  }
+}

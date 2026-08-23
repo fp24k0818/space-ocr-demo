@@ -1,0 +1,256 @@
+{
+ "_note": "https://space-ocr.com/ja/docs の「5分クイックスタート」の宣言（type 無しの2フィールド）を 2026-08-24 に再実行した結果。HTTP 200 / 8.3秒。2026-08-19 の同一宣言は 400 だった（samples/quickstart-as-documented.json）。実行時の版: API 契約 v2.9 / エンジン v87（GET /health、build ee145b3）",
+ "_request": {
+  "image": "https://space-ocr.com/samples/two-receipts.jpg",
+  "imageType": "url",
+  "fields": [
+   {
+    "name": "store_name"
+   },
+   {
+    "name": "total"
+   }
+  ]
+ },
+ "_http_status": "200",
+ "_request_id": "req_mt6z2d6a_a2c6aa",
+ "_billing": "1スキャン消費（無料枠 15 → 16 / 100。GET /amount で実行前後を確認）",
+ "_timing": "8.3秒（curl 実測・クライアント計測）",
+ "response": {
+  "status": "success",
+  "data": {
+   "values": {
+    "rows": [
+     {
+      "store_name": "KINSHO\n布施店",
+      "total": "¥2,045"
+     },
+     {
+      "store_name": "ライフ\n国分店",
+      "total": "¥4,284"
+     }
+    ]
+   },
+   "cells": {
+    "rows[0].store_name": {
+     "box": {
+      "xmin": 220,
+      "ymin": 36,
+      "xmax": 453,
+      "ymax": 139
+     },
+     "quad": [
+      {
+       "x": 220,
+       "y": 59
+      },
+      {
+       "x": 447,
+       "y": 36
+      },
+      {
+       "x": 456,
+       "y": 124
+      },
+      {
+       "x": 229,
+       "y": 147
+      }
+     ],
+     "verified": true,
+     "review": null,
+     "evidence": {
+      "text_match": true,
+      "source": "token_id",
+      "match_ratio": 1,
+      "printed_text": "KINSHO布施店",
+      "ocr_confidence": 0.9235
+     }
+    },
+    "rows[0].total": {
+     "box": {
+      "xmin": 359,
+      "ymin": 802,
+      "xmax": 500,
+      "ymax": 827
+     },
+     "quad": [
+      {
+       "x": 358,
+       "y": 806
+      },
+      {
+       "x": 500,
+       "y": 802
+      },
+      {
+       "x": 501,
+       "y": 824
+      },
+      {
+       "x": 359,
+       "y": 828
+      }
+     ],
+     "verified": true,
+     "review": null,
+     "evidence": {
+      "text_match": true,
+      "source": "token_id",
+      "match_ratio": 1,
+      "printed_text": "¥2,045",
+      "ocr_confidence": 0.9758
+     }
+    },
+    "rows[0]": {
+     "box": {
+      "xmin": 220,
+      "ymin": 36,
+      "xmax": 500,
+      "ymax": 827
+     },
+     "quad": [
+      {
+       "x": 220,
+       "y": 36
+      },
+      {
+       "x": 500,
+       "y": 36
+      },
+      {
+       "x": 500,
+       "y": 827
+      },
+      {
+       "x": 220,
+       "y": 827
+      }
+     ],
+     "verified": null,
+     "review": null,
+     "evidence": {
+      "source": "token_id",
+      "match_ratio": 1
+     }
+    },
+    "rows[1].store_name": {
+     "box": {
+      "xmin": 706,
+      "ymin": 0,
+      "xmax": 925,
+      "ymax": 109
+     },
+     "quad": [
+      {
+       "x": 706,
+       "y": 17
+      },
+      {
+       "x": 921,
+       "y": 0
+      },
+      {
+       "x": 928,
+       "y": 95
+      },
+      {
+       "x": 714,
+       "y": 112
+      }
+     ],
+     "verified": true,
+     "review": null,
+     "evidence": {
+      "text_match": true,
+      "source": "token_id",
+      "match_ratio": 1,
+      "printed_text": "ライフ国分店",
+      "ocr_confidence": 0.799
+     }
+    },
+    "rows[1].total": {
+     "box": {
+      "xmin": 806,
+      "ymin": 828,
+      "xmax": 959,
+      "ymax": 852
+     },
+     "quad": [
+      {
+       "x": 806,
+       "y": 827
+      },
+      {
+       "x": 960,
+       "y": 831
+      },
+      {
+       "x": 959,
+       "y": 852
+      },
+      {
+       "x": 806,
+       "y": 848
+      }
+     ],
+     "verified": true,
+     "review": null,
+     "evidence": {
+      "text_match": true,
+      "source": "token_id",
+      "match_ratio": 1,
+      "printed_text": "¥4,284",
+      "ocr_confidence": 0.9785
+     }
+    },
+    "rows[1]": {
+     "box": {
+      "xmin": 706,
+      "ymin": 0,
+      "xmax": 959,
+      "ymax": 852
+     },
+     "quad": [
+      {
+       "x": 706,
+       "y": 0
+      },
+      {
+       "x": 959,
+       "y": 0
+      },
+      {
+       "x": 959,
+       "y": 852
+      },
+      {
+       "x": 706,
+       "y": 852
+      }
+     ],
+     "verified": null,
+     "review": null,
+     "evidence": {
+      "source": "token_id",
+      "match_ratio": 1
+     }
+    }
+   },
+   "review": {
+    "unit": "field",
+    "declared": 4,
+    "returned": 4,
+    "boxed": 4,
+    "verified": 4,
+    "flagged": [],
+    "by_reason": {}
+   },
+   "image": {
+    "width": 640,
+    "height": 640
+   }
+  },
+  "message": null
+ }
+}

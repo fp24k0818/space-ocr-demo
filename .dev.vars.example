@@ -1,0 +1,11 @@
+# ローカル開発用。実物の .dev.vars は .gitignore 済み（コミットしない）。
+# 本番は wrangler secret put で個別に投入する。
+
+# space ocr のAPIキー（https://space-ocr.com で発行。spocr_ で始まる英数字）
+SPACE_OCR_API_KEY=REPLACE_WITH_SPACE_OCR_API_KEY
+
+# サービスアカウントのJSON全体を1行で貼る。private_key 内の \n は文字のまま残す
+GOOGLE_SERVICE_ACCOUNT_JSON=REPLACE_WITH_SERVICE_ACCOUNT_JSON
+
+# 突合先スプレッドシートのID（URLの /d/ と /edit の間の文字列）
+GOOGLE_SHEET_ID=REPLACE_WITH_GOOGLE_SHEET_ID

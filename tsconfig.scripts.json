@@ -1,0 +1,19 @@
+{
+  // scripts/ は Node で実行する検証スクリプト。src/ は Workers ランタイム。
+  // グローバル型（fetch / crypto など）の出所が違うので設定を分けてある。
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022"],
+    "types": ["node"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["scripts/**/*.ts", "src/**/*.ts"],
+  "exclude": ["node_modules", "public"]
+}

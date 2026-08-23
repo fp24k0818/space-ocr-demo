@@ -1,0 +1,12 @@
+.dev.vars
+.env
+.mcp.json
+node_modules/
+.wrangler/
+dist/
+service-account*.json
+.DS_Store
+送付文面/
+納品書_印刷用*.pdf
+photos/
+demo-raw.mov

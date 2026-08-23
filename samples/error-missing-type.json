@@ -1,0 +1,1 @@
+{"error":{"code":"validation_failed","message":"request body validation failed","requestId":"req_msykjgs5_3b1a3e"},"details":{"issues":[{"path":"fields.0.type","code":"invalid_type","message":"Required"}]}}

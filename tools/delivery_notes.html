@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>納品書サンプル（space ocr デモ用）</title>
+<style>
+  @page { size: A4 portrait; margin: 14mm; }
+
+  html, body {
+    margin: 0; padding: 0;
+    font-family: "Yu Gothic", "YuGothic", "Hiragino Kaku Gothic ProN",
+                 "Noto Sans JP", "Meiryo", sans-serif;
+    color: #000; background: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- 1枚 = A4 1ページ ---------- */
+  .sheet {
+    width: 182mm;            /* A4 210mm - 余白14mm*2 */
+    min-height: 262mm; /* A4(297mm)-上下余白14mm×2=269mm と同値だと丸め誤差で溢れ、
+                          偶数ページが白紙になって8ページ出力になる。7mm 余裕を取る */
+    margin: 0 auto 10mm;
+    padding: 0;
+    box-sizing: border-box;
+    page-break-after: always;
+    background: #fff;
+    font-size: 11pt;
+    line-height: 1.55;
+  }
+  .sheet:last-of-type { page-break-after: auto; }
+
+  .doc-title {
+    text-align: center;
+    font-size: 22pt;
+    font-weight: 700;
+    letter-spacing: 0.6em;
+    text-indent: 0.6em;
+    margin: 4mm 0 8mm;
+  }
+
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10mm; }
+  .head-left { flex: 1 1 auto; padding-top: 1mm; }
+  .head-right { flex: 0 0 auto; }
+
+  .to-name {
+    font-size: 14pt; font-weight: 700;
+    border-bottom: 1.4px solid #000;
+    padding: 0 8mm 1.5mm 0; display: inline-block;
+    margin-bottom: 5mm;
+  }
+  .lead { font-size: 10.5pt; margin: 0; }
+
+  .meta { border-collapse: collapse; font-size: 10.5pt; }
+  .meta th, .meta td { padding: 1.2mm 3mm; text-align: left; vertical-align: top; white-space: nowrap; }
+  .meta th { font-weight: 400; }
+  .meta td { font-weight: 700; }
+
+  .vendor { margin-top: 6mm; font-size: 10pt; line-height: 1.7; text-align: left; }
+  .vendor .v-name { font-size: 11.5pt; font-weight: 700; }
+
+  /* ---------- 明細 ---------- */
+  table.items {
+    width: 100%; border-collapse: collapse;
+    margin-top: 9mm; font-size: 10.5pt;
+  }
+  table.items th, table.items td {
+    border: 1px solid #000;
+    padding: 2.2mm 2.5mm;
+  }
+  table.items thead th {
+    background: #ececec; font-weight: 700; text-align: center;
+  }
+  .c-code { width: 24mm; text-align: left; letter-spacing: .02em; }
+  .c-name { text-align: left; }
+  .c-qty  { width: 18mm; text-align: right; }
+  .c-unit { width: 26mm; text-align: right; }
+  .c-amt  { width: 30mm; text-align: right; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* ---------- 合計欄 ---------- */
+  .totals-wrap { display: flex; justify-content: flex-end; margin-top: 5mm; }
+  table.totals { border-collapse: collapse; font-size: 11pt; min-width: 74mm; }
+  table.totals th, table.totals td { border: 1px solid #000; padding: 2.4mm 3.5mm; }
+  table.totals th { background: #ececec; font-weight: 400; text-align: left; white-space: nowrap; width: 30mm; }
+  table.totals td { text-align: right; font-variant-numeric: tabular-nums; }
+  table.totals tr.grand th, table.totals tr.grand td { font-weight: 700; font-size: 12.5pt; }
+
+  .note-box { margin-top: 8mm; font-size: 9.5pt; }
+  .note-box .nb-label { font-weight: 700; }
+  .note-box .nb-body {
+    border: 1px solid #000; min-height: 16mm;
+    padding: 2.5mm 3mm; margin-top: 1.5mm;
+  }
+
+  .blank-cell { color: #fff; }
+
+  /* ---------- 画面専用パネル（印刷されない） ---------- */
+  .screen-only {
+    max-width: 182mm; margin: 0 auto 14mm;
+    font-size: 13px; line-height: 1.7;
+    border: 2px solid #1f3d5c; border-radius: 6px;
+    padding: 16px 20px; background: #f6f9fc;
+  }
+  .screen-only h2 { font-size: 15px; margin: 0 0 10px; border-bottom: 2px solid #1f3d5c; padding-bottom: 5px; }
+  .screen-only h3 { font-size: 13px; margin: 18px 0 6px; }
+  .screen-only table { border-collapse: collapse; width: 100%; font-size: 12px; }
+  .screen-only th, .screen-only td { border: 1px solid #b9c9d8; padding: 4px 7px; text-align: left; }
+  .screen-only thead th { background: #dfe9f2; }
+  .screen-only textarea {
+    width: 100%; height: 150px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px; padding: 8px; border: 1px solid #b9c9d8; border-radius: 4px;
+  }
+  .ok  { color: #0a6b2e; font-weight: 700; }
+  .ng  { color: #b3261e; font-weight: 700; }
+  .screen-only ul { margin: 6px 0; padding-left: 20px; }
+  .screen-only code { background: #e6eef5; padding: 1px 4px; border-radius: 3px; }
+
+  @media print {
+    /* 画面用の下マージン(10mm)が残ると、min-height + margin が印刷可能高さ(269mm)を超えて
+       最後のシートの後ろに空ページが1枚出る。印刷時だけ余白を落とす */
+    .sheet { margin-bottom: 0; }
+    .screen-only { display: none !important; }
+    body { background: #fff; }
+  }
+  @media screen {
+    body { background: #dfe3e8; padding: 20px 0; }
+    .sheet { box-shadow: 0 2px 10px rgba(0,0,0,.25); padding: 14mm; width: 210mm; min-height: 297mm; }
+  }
+</style>
+</head>
+<body>
+
+<div id="sheets"></div>
+<div id="panel"></div>
+
+<script>
+/* =====================================================================
+   編集はこのDATAブロックだけで完結する。
+   金額・小計・消費税・合計は自動計算（税＝小計×10%の切り捨て）。
+   → 紙面が必ず自己整合するので、L2検算のハッピーパスが確実に通る。
+   ===================================================================== */
+
+const VENDOR = {
+  name: "蒼波テクノパーツ株式会社",
+  addr: "蒼波市みなと町3-12-5 蒼波第2ビル4F",
+  regno: "T0000000000000"
+};
+
+const CUSTOMER = "株式会社ハルカゼ工機";
+
+/* qtySuffix に "本" 等を入れると数量が「12本」と印字される（normalizedの単位剥がしテスト用）。
+   空文字なら数値のみ。 */
+const PATTERNS = [
+  {
+    id: 1,
+    label: "パターン1：全一致（ハッピーパス）",
+    slip_no: "DN-10482",
+    order_no: "PO-2041",
+    issue_date: "令和8年8月17日",
+    note: "上記のとおり納品いたしました。",
+    items: [
+      { code: "ITM-101", name: "アルミ製ラックフレーム 900mm",       qty: 12, unit_price: 3480 },
+      { code: "ITM-104", name: "樹脂キャスター 60mm（4個入）",        qty: 25, unit_price: 1180 },
+      { code: "ITM-118", name: "六角ボルト M8×30（100本入）",         qty:  8, unit_price:  941 },
+      { code: "ITM-127", name: "防振ゴムパッド 角型",                 qty: 40, unit_price:  265 },
+      { code: "ITM-133", name: "結束バンド 200mm 黒（500本入）",      qty:  6, unit_price: 1730 }
+    ]
+  },
+  {
+    id: 2,
+    label: "パターン2：数量差異＋単価差異（発注データと不一致）",
+    slip_no: "DN-10483",
+    order_no: "PO-2042",
+    issue_date: "令和8年8月17日",
+    note: "上記のとおり納品いたしました。",
+    items: [
+      { code: "ITM-101", name: "アルミ製ラックフレーム 900mm",       qty: 10, unit_price: 3480 },
+      { code: "ITM-112", name: "スチール棚板 600×450",               qty: 15, unit_price: 2240 },
+      { code: "ITM-118", name: "六角ボルト M8×30（100本入）",         qty:  4, unit_price:  941 },
+      { code: "ITM-125", name: "L字金具 大",                          qty: 30, unit_price:  380 },
+      { code: "ITM-133", name: "結束バンド 200mm 黒（500本入）",      qty:  3, unit_price: 1730 }
+    ]
+  },
+  {
+    id: 3,
+    label: "パターン3：発注に無い品＋未納あり",
+    slip_no: "DN-10484",
+    order_no: "PO-2043",
+    issue_date: "令和8年8月17日",
+    note: "上記のとおり納品いたしました。",
+    items: [
+      { code: "ITM-104", name: "樹脂キャスター 60mm（4個入）",        qty: 20, unit_price: 1180 },
+      { code: "ITM-127", name: "防振ゴムパッド 角型",                 qty: 50, unit_price:  265 },
+      { code: "ITM-141", name: "アルミアングル 30×30 1m",             qty: 12, unit_price: 1560 },
+      { code: "ITM-118", name: "六角ボルト M8×30（100本入）",         qty:  6, unit_price:  941 }
+    ]
+  },
+  {
+    id: 4,
+    label: "パターン4（検収外・手書き実験用）：数値欄すべて空欄",
+    slip_no: "DN-10485",
+    order_no: "PO-2041",
+    issue_date: "令和8年8月17日",
+    note: "上記のとおり納品いたしました。",
+    handwriting: true,          // 数量・金額・小計・消費税・合計を空欄で印刷
+    items: [
+      { code: "ITM-101", name: "アルミ製ラックフレーム 900mm",       qty: 12, unit_price: 3480 },
+      { code: "ITM-104", name: "樹脂キャスター 60mm（4個入）",        qty: 25, unit_price: 1180 },
+      { code: "ITM-118", name: "六角ボルト M8×30（100本入）",         qty:  8, unit_price:  941 },
+      { code: "ITM-127", name: "防振ゴムパッド 角型",                 qty: 40, unit_price:  265 },
+      { code: "ITM-133", name: "結束バンド 200mm 黒（500本入）",      qty:  6, unit_price: 1730 }
+    ]
+  },
+  {
+    id: 5,
+    label: "パターン5：検算3状態が1枚に揃う（対象外＝一式／要確認＝数量差異／登録可＝3行）",
+    slip_no: "DN-10486",
+    order_no: "PO-2044",
+    issue_date: "令和8年8月24日",
+    note: "上記のとおり納品いたしました。防振ゴムパッドは一式（100個）で納入。",
+    items: [
+      // 登録可（発注と一致）
+      { code: "ITM-101", name: "アルミ製ラックフレーム 900mm",       qty:  8, unit_price: 3480 },
+      { code: "ITM-112", name: "スチール棚板 600×450",               qty: 12, unit_price: 2240 },
+      // 対象外：数量が慣用表記。単価＝金額（ロット価格）で印字し、金額は小計に算入される
+      { code: "ITM-127", name: "防振ゴムパッド 角型",                 qtyText: "一式", unit_price: 26500, amount: 26500 },
+      // 登録可
+      { code: "ITM-133", name: "結束バンド 200mm 黒（500本入）",      qty:  5, unit_price: 1730 },
+      // 要確認：発注4に対して納品6（数量差異）。紙面の検算自体は合っている
+      { code: "ITM-118", name: "六角ボルト M8×30（100本入）",         qty:  6, unit_price:  941 }
+    ]
+  }
+];
+
+/* 発注データ（Google Sheets マスタ）。納品書との差異を意図的に仕込む。 */
+const ORDERS = [
+  // PO-2041：パターン1と完全一致
+  { order_no:"PO-2041", code:"ITM-101", name:"アルミ製ラックフレーム 900mm",  qty:12, unit_price:3480, memo:"" },
+  { order_no:"PO-2041", code:"ITM-104", name:"樹脂キャスター 60mm（4個入）",   qty:25, unit_price:1180, memo:"" },
+  { order_no:"PO-2041", code:"ITM-118", name:"六角ボルト M8×30（100本入）",    qty: 8, unit_price: 941, memo:"" },
+  { order_no:"PO-2041", code:"ITM-127", name:"防振ゴムパッド 角型",            qty:40, unit_price: 265, memo:"" },
+  { order_no:"PO-2041", code:"ITM-133", name:"結束バンド 200mm 黒（500本入）", qty: 6, unit_price:1730, memo:"" },
+
+  // PO-2042：ITM-101は発注12→納品10（数量差異）／ITM-125は発注400→納品380（単価差異）
+  { order_no:"PO-2042", code:"ITM-101", name:"アルミ製ラックフレーム 900mm",  qty:12, unit_price:3480, memo:"" },
+  { order_no:"PO-2042", code:"ITM-112", name:"スチール棚板 600×450",          qty:15, unit_price:2240, memo:"" },
+  { order_no:"PO-2042", code:"ITM-118", name:"六角ボルト M8×30（100本入）",    qty: 4, unit_price: 941, memo:"" },
+  { order_no:"PO-2042", code:"ITM-125", name:"L字金具 大",                     qty:30, unit_price: 400, memo:"" },
+  { order_no:"PO-2042", code:"ITM-133", name:"結束バンド 200mm 黒（500本入）", qty: 3, unit_price:1730, memo:"" },
+
+  // PO-2043：ITM-141は発注に無い／ITM-152は発注のみで未納
+  { order_no:"PO-2043", code:"ITM-104", name:"樹脂キャスター 60mm（4個入）",   qty:20, unit_price:1180, memo:"" },
+  { order_no:"PO-2043", code:"ITM-127", name:"防振ゴムパッド 角型",            qty:50, unit_price: 265, memo:"" },
+  { order_no:"PO-2043", code:"ITM-118", name:"六角ボルト M8×30（100本入）",    qty: 6, unit_price: 941, memo:"" },
+  { order_no:"PO-2043", code:"ITM-152", name:"キャップボルト M6×20（50本入）", qty:10, unit_price:1320, memo:"" },
+
+  // PO-2044：パターン5用。ITM-118 だけ発注4→納品6（数量差異＝要確認）。
+  // 5行ちょうどにする（発注にあって納品書に無いコードが1つでもあると undelivered が伝票レベルの
+  // block になり、全行が要確認へ落ちて3状態のデモが崩れる）。
+  { order_no:"PO-2044", code:"ITM-101", name:"アルミ製ラックフレーム 900mm",  qty: 8, unit_price:3480, memo:"" },
+  { order_no:"PO-2044", code:"ITM-112", name:"スチール棚板 600×450",          qty:12, unit_price:2240, memo:"" },
+  { order_no:"PO-2044", code:"ITM-127", name:"防振ゴムパッド 角型",            qty: 1, unit_price:26500, memo:"一式（100個）" },
+  { order_no:"PO-2044", code:"ITM-133", name:"結束バンド 200mm 黒（500本入）", qty: 5, unit_price:1730, memo:"" },
+  { order_no:"PO-2044", code:"ITM-118", name:"六角ボルト M8×30（100本入）",    qty: 4, unit_price: 941, memo:"" }
+];
+
+/* labelアンカーに使う文字列。紙面に「正確に1回だけ」出ていないと座標が当たらない。 */
+const LABELS = ["納品書番号", "発注番号", "小計", "消費税", "合計"];
+
+/* ===================== 計算 ===================== */
+const yen = n => n.toLocaleString("ja-JP");
+
+/* 数量が慣用表記（「一式」など）の行は qty を持たず、qtyText と amount を明示する。
+   qty が無い行は掛け算で金額を出せないため、amount をそのまま採用する。
+   数量が数値の行はこれまでどおり qty × unit_price で自動計算（既存パターンの出力は変わらない）。 */
+function calc(p) {
+  const rows = p.items.map(it => ({
+    ...it,
+    qtyText: it.qtyText !== undefined ? it.qtyText : String(it.qty) + (it.qtySuffix || ""),
+    amount: typeof it.amount === "number" ? it.amount : it.qty * it.unit_price
+  }));
+  const subtotal = rows.reduce((s, r) => s + r.amount, 0);
+  const tax = Math.floor(subtotal * 0.1);   // 小計×10% 切り捨て（L2と同一ルール）
+  return { rows, subtotal, tax, total: subtotal + tax };
+}
+
+/* ===================== 描画 ===================== */
+function renderSheet(p) {
+  const { rows, subtotal, tax, total } = calc(p);
+  const hw = !!p.handwriting;
+  const blank = v => hw ? '<span class="blank-cell">-</span>' : v;
+
+  const body = rows.map(r => `
+      <tr>
+        <td class="c-code num">${r.code}</td>
+        <td class="c-name">${r.name}</td>
+        <td class="c-qty num">${blank(r.qtyText)}</td>
+        <td class="c-unit num">${blank(yen(r.unit_price))}</td>
+        <td class="c-amt num">${blank(yen(r.amount))}</td>
+      </tr>`).join("");
+
+  return `
+  <div class="sheet">
+    <div class="doc-title">納品書</div>
+
+    <div class="head">
+      <div class="head-left">
+        <div class="to-name">${CUSTOMER}&nbsp;&nbsp;御中</div>
+        <p class="lead">下記のとおり納入いたしましたのでご査収ください。</p>
+      </div>
+      <div class="head-right">
+        <table class="meta">
+          <tr><th>発行日</th><td>${p.issue_date}</td></tr>
+          <tr><th>納品書番号</th><td>${p.slip_no}</td></tr>
+          <tr><th>発注番号</th><td>${p.order_no}</td></tr>
+        </table>
+        <div class="vendor">
+          <div class="v-name">${VENDOR.name}</div>
+          <div>${VENDOR.addr}</div>
+          <div>登録番号 ${VENDOR.regno}</div>
+        </div>
+      </div>
+    </div>
+
+    <table class="items">
+      <thead>
+        <tr>
+          <th class="c-code">商品コード</th>
+          <th class="c-name">品名</th>
+          <th class="c-qty">数量</th>
+          <th class="c-unit">単価</th>
+          <th class="c-amt">金額</th>
+        </tr>
+      </thead>
+      <tbody>${body}</tbody>
+    </table>
+
+    <div class="totals-wrap">
+      <table class="totals">
+        <tr><th>小計</th><td>${blank("¥" + yen(subtotal))}</td></tr>
+        <tr><th>消費税</th><td>${blank("¥" + yen(tax))}</td></tr>
+        <tr class="grand"><th>合計</th><td>${blank("¥" + yen(total))}</td></tr>
+      </table>
+    </div>
+
+    <div class="note-box">
+      <div class="nb-label">備考</div>
+      <div class="nb-body">${p.note || ""}</div>
+    </div>
+  </div>`;
+}
+
+/* ?only=5 のように指定すると、そのパターンだけを描画する（1枚だけ印刷・PDF化したいとき用）。
+   指定が無ければ従来どおり全パターンを描画する。 */
+const ONLY = new URLSearchParams(location.search).get("only");
+const SHEET_PATTERNS = ONLY ? PATTERNS.filter(p => String(p.id) === ONLY) : PATTERNS;
+
+document.getElementById("sheets").innerHTML = SHEET_PATTERNS.map(renderSheet).join("");
+
+/* ===================== 画面専用パネル ===================== */
+
+/* 1) ラベル出現回数の監査：各ページで LABELS が正確に1回か検査 */
+function auditLabels() {
+  const sheets = [...document.querySelectorAll(".sheet")];
+  const rows = sheets.map((el, i) => {
+    const text = el.innerText;
+    const counts = LABELS.map(L => (text.split(L).length - 1));
+    const ok = counts.every(c => c === 1);
+    return { id: SHEET_PATTERNS[i].id, counts, ok };
+  });
+  const head = `<tr><th>シート</th>${LABELS.map(L => `<th>${L}</th>`).join("")}<th>判定</th></tr>`;
+  const body = rows.map(r => `
+    <tr><td>パターン${r.id}</td>
+    ${r.counts.map(c => `<td class="${c === 1 ? "ok" : "ng"}">${c}</td>`).join("")}
+    <td class="${r.ok ? "ok" : "ng"}">${r.ok ? "OK" : "要修正"}</td></tr>`).join("");
+  const allOk = rows.every(r => r.ok);
+  return `<table><thead>${head}</thead><tbody>${body}</tbody></table>
+    <p class="${allOk ? "ok" : "ng"}">${allOk
+      ? "全ページで5ラベルが各1回。labelアンカーの発動条件を満たしています。"
+      : "1以外の数字があります。その文字列が紙面に複数（または0回）出ています。修正してください。"}</p>`;
+}
+
+/* 2) 検算の自己整合チェック */
+function auditArithmetic() {
+  const rows = PATTERNS.map(p => {
+    const { rows: rs, subtotal, tax, total } = calc(p);
+    // 慣用表記の行（qty が無い）は掛け算で検算できないので、金額が正の整数であることだけ見る
+    const rowOk = rs.every(r => r.qty == null
+      ? Number.isInteger(r.amount) && r.amount > 0
+      : r.qty * r.unit_price === r.amount);
+    const sumOk = rs.reduce((s, r) => s + r.amount, 0) === subtotal;
+    const taxOk = tax === Math.floor(subtotal * 0.1);
+    const totOk = subtotal + tax === total;
+    return { id: p.id, subtotal, tax, total, ok: rowOk && sumOk && taxOk && totOk };
+  });
+  return `<table>
+    <thead><tr><th>シート</th><th>小計</th><th>消費税</th><th>合計</th><th>自己整合</th></tr></thead>
+    <tbody>${rows.map(r => `<tr><td>パターン${r.id}</td>
+      <td>¥${yen(r.subtotal)}</td><td>¥${yen(r.tax)}</td><td>¥${yen(r.total)}</td>
+      <td class="${r.ok ? "ok" : "ng"}">${r.ok ? "OK" : "NG"}</td></tr>`).join("")}</tbody></table>`;
+}
+
+/* 3) 発注データのTSV（Sheetsへ貼り付け用） */
+function ordersTSV() {
+  const head = ["order_no", "code", "品名", "発注数量", "発注単価", "備考"].join("\t");
+  const body = ORDERS.map(o => [o.order_no, o.code, o.name, o.qty, o.unit_price, o.memo].join("\t"));
+  return [head, ...body].join("\n");
+}
+
+/* 4) 手書きシート用の記入値 */
+function handwritingCrib() {
+  const p = PATTERNS.find(x => x.handwriting);
+  if (!p) return "";
+  const { rows, subtotal, tax, total } = calc(p);
+  return `<table>
+    <thead><tr><th>商品コード</th><th>数量</th><th>単価</th><th>金額</th></tr></thead>
+    <tbody>${rows.map(r => `<tr><td>${r.code}</td><td>${r.qty}</td>
+      <td>${yen(r.unit_price)}</td><td>${yen(r.amount)}</td></tr>`).join("")}
+    <tr><td colspan="3"><b>小計</b></td><td><b>¥${yen(subtotal)}</b></td></tr>
+    <tr><td colspan="3"><b>消費税</b></td><td><b>¥${yen(tax)}</b></td></tr>
+    <tr><td colspan="3"><b>合計</b></td><td><b>¥${yen(total)}</b></td></tr>
+    </tbody></table>`;
+}
+
+document.getElementById("panel").innerHTML = `
+<div class="screen-only">
+  <h2>作業パネル（画面のみ・印刷されません）</h2>
+
+  <h3>1. ラベル出現回数の監査</h3>
+  ${auditLabels()}
+
+  <h3>2. 紙面の自己整合チェック（L2検算のハッピーパス保証）</h3>
+  ${auditArithmetic()}
+
+  <h3>3. 発注データ（Sheets「発注データ」シートへ貼り付け）</h3>
+  <textarea readonly onclick="this.select()">${ordersTSV()}</textarea>
+
+  <h3>4. パターン4（手書き実験）に手で書き込む値</h3>
+  <p>パターン1と同じ値。印字版との読み取り差だけを見るための対照実験になります。</p>
+  ${handwritingCrib()}
+
+  <h3>5. 1枚だけ印刷する</h3>
+  <p>リンクを開くとそのパターンだけが表示されます（印刷すると1ページ）。全部に戻すにはクエリを外してください。</p>
+  <p>${PATTERNS.map(p => `<a href="?only=${p.id}">パターン${p.id}だけ</a>`).join(" ｜ ")} ｜ <a href="?">全部</a></p>
+
+  <h3>6. パターン5（検算3状態が1枚に揃う）</h3>
+  <p>デモ動画の主役用。1枚の中で次の3つが同時に出ます。突合先は発注 PO-2044（上のTSVに含まれています）。</p>
+  <ul>
+    <li><b>対象外</b>：ITM-127 防振ゴムパッド 角型 — 数量が「一式」。数量が integer に解釈できず normalized.error が conventional_token になる想定。金額は小計に算入されます</li>
+    <li><b>要確認</b>：ITM-118 六角ボルト — 発注4に対して納品6。紙面の検算は合っているのに発注データとの差だけが止める行</li>
+    <li><b>登録可</b>：残り3行（ITM-101 / ITM-112 / ITM-133）</li>
+  </ul>
+
+  <h3>7. 印刷・撮影の手順</h3>
+  <ul>
+    <li>ブラウザの印刷 → <b>A4・余白なし（またはデフォルト）・背景グラフィックON</b> で出力（全部なら5枚）</li>
+    <li>拡大縮小は<b>100%固定</b>（「用紙に合わせる」は使わない）</li>
+    <li>撮影は1枚ずつ全体が入るように。<b>正対 / 斜め約20度 / 影あり</b> の3条件で撮ると quad・verified の挙動差がフィードバック素材になります</li>
+    <li>パターン4は印刷後、上表の値を手書きで記入</li>
+  </ul>
+</div>`;
+</script>
+</body>
+</html>

@@ -1,0 +1,1459 @@
+{
+ "status": "success",
+ "data": {
+  "values": {
+   "vendor": "蒼波テクノパーツ株式会社",
+   "slip_no": "DN-10482",
+   "order_no": "PO-2041",
+   "issue_date": "令和8年8月17日",
+   "items": [
+    {
+     "code": "ITM-101",
+     "name": "アルミ製ラックフレーム 900mm",
+     "qty": "12",
+     "unit_price": "3,480",
+     "amount": "41,760"
+    },
+    {
+     "code": "ITM-104",
+     "name": "樹脂キャスター 60mm (4個入)",
+     "qty": "25",
+     "unit_price": "1,180",
+     "amount": "29,500"
+    },
+    {
+     "code": "ITM-118",
+     "name": "六角ボルト M8×30 (100本入)",
+     "qty": "8",
+     "unit_price": "941",
+     "amount": "7,528"
+    },
+    {
+     "code": "ITM-127",
+     "name": "防振ゴムパッド角型",
+     "qty": "40",
+     "unit_price": "265",
+     "amount": "10,600"
+    },
+    {
+     "code": "ITM-133",
+     "name": "結束バンド 200mm 黒 (500本入)",
+     "qty": "6",
+     "unit_price": "1,730",
+     "amount": "10,380"
+    }
+   ],
+   "subtotal": "99,768",
+   "tax": "9,976",
+   "total": "109,744"
+  },
+  "cells": {
+   "vendor": {
+    "box": {
+     "xmin": 633,
+     "ymin": 236,
+     "xmax": 854,
+     "ymax": 253
+    },
+    "quad": [
+     {
+      "x": 633,
+      "y": 240
+     },
+     {
+      "x": 854,
+      "y": 236
+     },
+     {
+      "x": 854,
+      "y": 249
+     },
+     {
+      "x": 633,
+      "y": 253
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.9766
+    }
+   },
+   "slip_no": {
+    "box": {
+     "xmin": 757,
+     "ymin": 166,
+     "xmax": 838,
+     "ymax": 178
+    },
+    "quad": [
+     {
+      "x": 757,
+      "y": 168
+     },
+     {
+      "x": 838,
+      "y": 166
+     },
+     {
+      "x": 838,
+      "y": 176
+     },
+     {
+      "x": 757,
+      "y": 178
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.9617
+    },
+    "normalized": {
+     "value": "DN-10482",
+     "type": "string",
+     "method": "deterministic"
+    }
+   },
+   "order_no": {
+    "box": {
+     "xmin": 759,
+     "ymin": 194,
+     "xmax": 828,
+     "ymax": 204
+    },
+    "quad": [
+     {
+      "x": 759,
+      "y": 194
+     },
+     {
+      "x": 828,
+      "y": 194
+     },
+     {
+      "x": 828,
+      "y": 204
+     },
+     {
+      "x": 759,
+      "y": 204
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.9586
+    },
+    "normalized": {
+     "value": "PO-2041",
+     "type": "string",
+     "method": "deterministic"
+    }
+   },
+   "issue_date": {
+    "box": {
+     "xmin": 756,
+     "ymin": 139,
+     "xmax": 878,
+     "ymax": 152
+    },
+    "quad": [
+     {
+      "x": 756,
+      "y": 140
+     },
+     {
+      "x": 878,
+      "y": 138
+     },
+     {
+      "x": 878,
+      "y": 150
+     },
+     {
+      "x": 756,
+      "y": 152
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.6408
+    },
+    "normalized": {
+     "value": "2026-08-17",
+     "type": "date",
+     "method": "deterministic"
+    }
+   },
+   "subtotal": {
+    "box": {
+     "xmin": 835,
+     "ymin": 568,
+     "xmax": 888,
+     "ymax": 579
+    },
+    "quad": [
+     {
+      "x": 835,
+      "y": 568
+     },
+     {
+      "x": 888,
+      "y": 568
+     },
+     {
+      "x": 888,
+      "y": 579
+     },
+     {
+      "x": 835,
+      "y": 579
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.984
+    },
+    "normalized": {
+     "value": 99768,
+     "type": "number",
+     "method": "deterministic"
+    }
+   },
+   "tax": {
+    "box": {
+     "xmin": 850,
+     "ymin": 605,
+     "xmax": 894,
+     "ymax": 616
+    },
+    "quad": [
+     {
+      "x": 850,
+      "y": 605
+     },
+     {
+      "x": 894,
+      "y": 605
+     },
+     {
+      "x": 894,
+      "y": 616
+     },
+     {
+      "x": 850,
+      "y": 616
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.9884
+    },
+    "normalized": {
+     "value": 9976,
+     "type": "number",
+     "method": "deterministic"
+    }
+   },
+   "total": {
+    "box": {
+     "xmin": 826,
+     "ymin": 644,
+     "xmax": 903,
+     "ymax": 657
+    },
+    "quad": [
+     {
+      "x": 826,
+      "y": 644
+     },
+     {
+      "x": 903,
+      "y": 644
+     },
+     {
+      "x": 903,
+      "y": 657
+     },
+     {
+      "x": 826,
+      "y": 657
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.9893
+    },
+    "normalized": {
+     "value": 109744,
+     "type": "number",
+     "method": "deterministic"
+    }
+   },
+   "items[0].code": {
+    "box": {
+     "xmin": 105,
+     "ymin": 380,
+     "xmax": 170,
+     "ymax": 390
+    },
+    "quad": [
+     {
+      "x": 105,
+      "y": 380
+     },
+     {
+      "x": 170,
+      "y": 380
+     },
+     {
+      "x": 170,
+      "y": 390
+     },
+     {
+      "x": 105,
+      "y": 390
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.977
+    },
+    "normalized": {
+     "value": "ITM-101",
+     "type": "string",
+     "method": "deterministic"
+    }
+   },
+   "items[0].name": {
+    "box": {
+     "xmin": 235,
+     "ymin": 379,
+     "xmax": 472,
+     "ymax": 391
+    },
+    "quad": [
+     {
+      "x": 235,
+      "y": 379
+     },
+     {
+      "x": 472,
+      "y": 379
+     },
+     {
+      "x": 472,
+      "y": 391
+     },
+     {
+      "x": 235,
+      "y": 391
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.979
+    }
+   },
+   "items[0].qty": {
+    "box": {
+     "xmin": 574,
+     "ymin": 379,
+     "xmax": 591,
+     "ymax": 388
+    },
+    "quad": [
+     {
+      "x": 574,
+      "y": 379
+     },
+     {
+      "x": 591,
+      "y": 379
+     },
+     {
+      "x": 591,
+      "y": 388
+     },
+     {
+      "x": 574,
+      "y": 388
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.9882
+    },
+    "normalized": {
+     "value": 12,
+     "type": "integer",
+     "method": "deterministic"
+    }
+   },
+   "items[0].unit_price": {
+    "box": {
+     "xmin": 690,
+     "ymin": 378,
+     "xmax": 734,
+     "ymax": 387
+    },
+    "quad": [
+     {
+      "x": 690,
+      "y": 378
+     },
+     {
+      "x": 734,
+      "y": 378
+     },
+     {
+      "x": 734,
+      "y": 387
+     },
+     {
+      "x": 690,
+      "y": 387
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.9891
+    },
+    "normalized": {
+     "value": 3480,
+     "type": "number",
+     "method": "deterministic"
+    }
+   },
+   "items[0].amount": {
+    "box": {
+     "xmin": 840,
+     "ymin": 375,
+     "xmax": 892,
+     "ymax": 386
+    },
+    "quad": [
+     {
+      "x": 840,
+      "y": 375
+     },
+     {
+      "x": 892,
+      "y": 375
+     },
+     {
+      "x": 892,
+      "y": 386
+     },
+     {
+      "x": 840,
+      "y": 386
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.9876
+    },
+    "normalized": {
+     "value": 41760,
+     "type": "number",
+     "method": "deterministic"
+    }
+   },
+   "items[0]": {
+    "box": {
+     "xmin": 105,
+     "ymin": 375,
+     "xmax": 892,
+     "ymax": 391
+    },
+    "quad": [
+     {
+      "x": 105,
+      "y": 375
+     },
+     {
+      "x": 892,
+      "y": 375
+     },
+     {
+      "x": 892,
+      "y": 391
+     },
+     {
+      "x": 105,
+      "y": 391
+     }
+    ],
+    "verified": null,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1
+    }
+   },
+   "items[1].code": {
+    "box": {
+     "xmin": 108,
+     "ymin": 414,
+     "xmax": 173,
+     "ymax": 425
+    },
+    "quad": [
+     {
+      "x": 108,
+      "y": 415
+     },
+     {
+      "x": 173,
+      "y": 414
+     },
+     {
+      "x": 173,
+      "y": 424
+     },
+     {
+      "x": 108,
+      "y": 425
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.9713
+    },
+    "normalized": {
+     "value": "ITM-104",
+     "type": "string",
+     "method": "deterministic"
+    }
+   },
+   "items[1].name": {
+    "box": {
+     "xmin": 236,
+     "ymin": 413,
+     "xmax": 466,
+     "ymax": 426
+    },
+    "quad": [
+     {
+      "x": 236,
+      "y": 414
+     },
+     {
+      "x": 466,
+      "y": 412
+     },
+     {
+      "x": 466,
+      "y": 425
+     },
+     {
+      "x": 236,
+      "y": 426
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.9785
+    }
+   },
+   "items[1].qty": {
+    "box": {
+     "xmin": 573,
+     "ymin": 414,
+     "xmax": 590,
+     "ymax": 422
+    },
+    "quad": [
+     {
+      "x": 573,
+      "y": 414
+     },
+     {
+      "x": 590,
+      "y": 414
+     },
+     {
+      "x": 590,
+      "y": 422
+     },
+     {
+      "x": 573,
+      "y": 422
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.9914
+    },
+    "normalized": {
+     "value": 25,
+     "type": "integer",
+     "method": "deterministic"
+    }
+   },
+   "items[1].unit_price": {
+    "box": {
+     "xmin": 690,
+     "ymin": 412,
+     "xmax": 732,
+     "ymax": 422
+    },
+    "quad": [
+     {
+      "x": 690,
+      "y": 412
+     },
+     {
+      "x": 732,
+      "y": 412
+     },
+     {
+      "x": 732,
+      "y": 422
+     },
+     {
+      "x": 690,
+      "y": 422
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.9876
+    },
+    "normalized": {
+     "value": 1180,
+     "type": "number",
+     "method": "deterministic"
+    }
+   },
+   "items[1].amount": {
+    "box": {
+     "xmin": 838,
+     "ymin": 411,
+     "xmax": 891,
+     "ymax": 420
+    },
+    "quad": [
+     {
+      "x": 838,
+      "y": 411
+     },
+     {
+      "x": 891,
+      "y": 411
+     },
+     {
+      "x": 891,
+      "y": 420
+     },
+     {
+      "x": 838,
+      "y": 420
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.9916
+    },
+    "normalized": {
+     "value": 29500,
+     "type": "number",
+     "method": "deterministic"
+    }
+   },
+   "items[1]": {
+    "box": {
+     "xmin": 108,
+     "ymin": 411,
+     "xmax": 891,
+     "ymax": 426
+    },
+    "quad": [
+     {
+      "x": 108,
+      "y": 411
+     },
+     {
+      "x": 891,
+      "y": 411
+     },
+     {
+      "x": 891,
+      "y": 426
+     },
+     {
+      "x": 108,
+      "y": 426
+     }
+    ],
+    "verified": null,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1
+    }
+   },
+   "items[2].code": {
+    "box": {
+     "xmin": 110,
+     "ymin": 448,
+     "xmax": 175,
+     "ymax": 459
+    },
+    "quad": [
+     {
+      "x": 110,
+      "y": 449
+     },
+     {
+      "x": 175,
+      "y": 447
+     },
+     {
+      "x": 175,
+      "y": 458
+     },
+     {
+      "x": 110,
+      "y": 460
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.9717
+    },
+    "normalized": {
+     "value": "ITM-118",
+     "type": "string",
+     "method": "deterministic"
+    }
+   },
+   "items[2].name": {
+    "box": {
+     "xmin": 238,
+     "ymin": 447,
+     "xmax": 464,
+     "ymax": 460
+    },
+    "quad": [
+     {
+      "x": 238,
+      "y": 448
+     },
+     {
+      "x": 464,
+      "y": 447
+     },
+     {
+      "x": 464,
+      "y": 459
+     },
+     {
+      "x": 238,
+      "y": 460
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.8912
+    }
+   },
+   "items[2].qty": {
+    "box": {
+     "xmin": 581,
+     "ymin": 448,
+     "xmax": 591,
+     "ymax": 456
+    },
+    "quad": [
+     {
+      "x": 581,
+      "y": 448
+     },
+     {
+      "x": 591,
+      "y": 448
+     },
+     {
+      "x": 591,
+      "y": 456
+     },
+     {
+      "x": 581,
+      "y": 456
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.9541
+    },
+    "normalized": {
+     "value": 8,
+     "type": "integer",
+     "method": "deterministic"
+    }
+   },
+   "items[2].unit_price": {
+    "box": {
+     "xmin": 702,
+     "ymin": 447,
+     "xmax": 728,
+     "ymax": 455
+    },
+    "quad": [
+     {
+      "x": 702,
+      "y": 447
+     },
+     {
+      "x": 728,
+      "y": 447
+     },
+     {
+      "x": 728,
+      "y": 455
+     },
+     {
+      "x": 702,
+      "y": 455
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.9901
+    },
+    "normalized": {
+     "value": 941,
+     "type": "number",
+     "method": "deterministic"
+    }
+   },
+   "items[2].amount": {
+    "box": {
+     "xmin": 847,
+     "ymin": 445,
+     "xmax": 889,
+     "ymax": 455
+    },
+    "quad": [
+     {
+      "x": 847,
+      "y": 445
+     },
+     {
+      "x": 889,
+      "y": 445
+     },
+     {
+      "x": 889,
+      "y": 455
+     },
+     {
+      "x": 847,
+      "y": 455
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.9835
+    },
+    "normalized": {
+     "value": 7528,
+     "type": "number",
+     "method": "deterministic"
+    }
+   },
+   "items[2]": {
+    "box": {
+     "xmin": 110,
+     "ymin": 445,
+     "xmax": 889,
+     "ymax": 460
+    },
+    "quad": [
+     {
+      "x": 110,
+      "y": 445
+     },
+     {
+      "x": 889,
+      "y": 445
+     },
+     {
+      "x": 889,
+      "y": 460
+     },
+     {
+      "x": 110,
+      "y": 460
+     }
+    ],
+    "verified": null,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1
+    }
+   },
+   "items[3].code": {
+    "box": {
+     "xmin": 111,
+     "ymin": 484,
+     "xmax": 175,
+     "ymax": 494
+    },
+    "quad": [
+     {
+      "x": 111,
+      "y": 484
+     },
+     {
+      "x": 175,
+      "y": 484
+     },
+     {
+      "x": 175,
+      "y": 494
+     },
+     {
+      "x": 111,
+      "y": 494
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.9783
+    },
+    "normalized": {
+     "value": "ITM-127",
+     "type": "string",
+     "method": "deterministic"
+    }
+   },
+   "items[3].name": {
+    "box": {
+     "xmin": 239,
+     "ymin": 482,
+     "xmax": 388,
+     "ymax": 494
+    },
+    "quad": [
+     {
+      "x": 239,
+      "y": 482
+     },
+     {
+      "x": 388,
+      "y": 482
+     },
+     {
+      "x": 388,
+      "y": 494
+     },
+     {
+      "x": 239,
+      "y": 494
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.9856
+    }
+   },
+   "items[3].qty": {
+    "box": {
+     "xmin": 573,
+     "ymin": 483,
+     "xmax": 590,
+     "ymax": 491
+    },
+    "quad": [
+     {
+      "x": 573,
+      "y": 483
+     },
+     {
+      "x": 590,
+      "y": 483
+     },
+     {
+      "x": 590,
+      "y": 491
+     },
+     {
+      "x": 573,
+      "y": 491
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.9867
+    },
+    "normalized": {
+     "value": 40,
+     "type": "integer",
+     "method": "deterministic"
+    }
+   },
+   "items[3].unit_price": {
+    "box": {
+     "xmin": 702,
+     "ymin": 482,
+     "xmax": 728,
+     "ymax": 490
+    },
+    "quad": [
+     {
+      "x": 702,
+      "y": 482
+     },
+     {
+      "x": 728,
+      "y": 482
+     },
+     {
+      "x": 728,
+      "y": 490
+     },
+     {
+      "x": 702,
+      "y": 490
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.9903
+    },
+    "normalized": {
+     "value": 265,
+     "type": "number",
+     "method": "deterministic"
+    }
+   },
+   "items[3].amount": {
+    "box": {
+     "xmin": 837,
+     "ymin": 480,
+     "xmax": 888,
+     "ymax": 490
+    },
+    "quad": [
+     {
+      "x": 837,
+      "y": 480
+     },
+     {
+      "x": 888,
+      "y": 480
+     },
+     {
+      "x": 888,
+      "y": 490
+     },
+     {
+      "x": 837,
+      "y": 490
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.9882
+    },
+    "normalized": {
+     "value": 10600,
+     "type": "number",
+     "method": "deterministic"
+    }
+   },
+   "items[3]": {
+    "box": {
+     "xmin": 111,
+     "ymin": 480,
+     "xmax": 888,
+     "ymax": 494
+    },
+    "quad": [
+     {
+      "x": 111,
+      "y": 480
+     },
+     {
+      "x": 888,
+      "y": 480
+     },
+     {
+      "x": 888,
+      "y": 494
+     },
+     {
+      "x": 111,
+      "y": 494
+     }
+    ],
+    "verified": null,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1
+    }
+   },
+   "items[4].code": {
+    "box": {
+     "xmin": 110,
+     "ymin": 518,
+     "xmax": 175,
+     "ymax": 527
+    },
+    "quad": [
+     {
+      "x": 110,
+      "y": 518
+     },
+     {
+      "x": 175,
+      "y": 518
+     },
+     {
+      "x": 175,
+      "y": 527
+     },
+     {
+      "x": 110,
+      "y": 527
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.9781
+    },
+    "normalized": {
+     "value": "ITM-133",
+     "type": "string",
+     "method": "deterministic"
+    }
+   },
+   "items[4].name": {
+    "box": {
+     "xmin": 238,
+     "ymin": 516,
+     "xmax": 482,
+     "ymax": 528
+    },
+    "quad": [
+     {
+      "x": 238,
+      "y": 516
+     },
+     {
+      "x": 482,
+      "y": 516
+     },
+     {
+      "x": 482,
+      "y": 528
+     },
+     {
+      "x": 238,
+      "y": 528
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.9807
+    }
+   },
+   "items[4].qty": {
+    "box": {
+     "xmin": 582,
+     "ymin": 516,
+     "xmax": 592,
+     "ymax": 525
+    },
+    "quad": [
+     {
+      "x": 582,
+      "y": 516
+     },
+     {
+      "x": 592,
+      "y": 516
+     },
+     {
+      "x": 592,
+      "y": 525
+     },
+     {
+      "x": 582,
+      "y": 525
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.9821
+    },
+    "normalized": {
+     "value": 6,
+     "type": "integer",
+     "method": "deterministic"
+    }
+   },
+   "items[4].unit_price": {
+    "box": {
+     "xmin": 689,
+     "ymin": 515,
+     "xmax": 731,
+     "ymax": 525
+    },
+    "quad": [
+     {
+      "x": 689,
+      "y": 516
+     },
+     {
+      "x": 731,
+      "y": 515
+     },
+     {
+      "x": 731,
+      "y": 524
+     },
+     {
+      "x": 689,
+      "y": 525
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.9936
+    },
+    "normalized": {
+     "value": 1730,
+     "type": "number",
+     "method": "deterministic"
+    }
+   },
+   "items[4].amount": {
+    "box": {
+     "xmin": 838,
+     "ymin": 515,
+     "xmax": 889,
+     "ymax": 524
+    },
+    "quad": [
+     {
+      "x": 838,
+      "y": 515
+     },
+     {
+      "x": 889,
+      "y": 515
+     },
+     {
+      "x": 889,
+      "y": 524
+     },
+     {
+      "x": 838,
+      "y": 524
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1,
+     "ocr_confidence": 0.9876
+    },
+    "normalized": {
+     "value": 10380,
+     "type": "number",
+     "method": "deterministic"
+    }
+   },
+   "items[4]": {
+    "box": {
+     "xmin": 110,
+     "ymin": 515,
+     "xmax": 889,
+     "ymax": 528
+    },
+    "quad": [
+     {
+      "x": 110,
+      "y": 515
+     },
+     {
+      "x": 889,
+      "y": 515
+     },
+     {
+      "x": 889,
+      "y": 528
+     },
+     {
+      "x": 110,
+      "y": 528
+     }
+    ],
+    "verified": null,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1
+    }
+   }
+  },
+  "review": {
+   "unit": "field",
+   "declared": 32,
+   "returned": 32,
+   "boxed": 32,
+   "verified": 32,
+   "flagged": [],
+   "by_reason": {}
+  },
+  "normalized": {
+   "slip_no": "DN-10482",
+   "order_no": "PO-2041",
+   "issue_date": "2026-08-17",
+   "items": [
+    {
+     "code": "ITM-101",
+     "qty": 12,
+     "unit_price": 3480,
+     "amount": 41760
+    },
+    {
+     "code": "ITM-104",
+     "qty": 25,
+     "unit_price": 1180,
+     "amount": 29500
+    },
+    {
+     "code": "ITM-118",
+     "qty": 8,
+     "unit_price": 941,
+     "amount": 7528
+    },
+    {
+     "code": "ITM-127",
+     "qty": 40,
+     "unit_price": 265,
+     "amount": 10600
+    },
+    {
+     "code": "ITM-133",
+     "qty": 6,
+     "unit_price": 1730,
+     "amount": 10380
+    }
+   ],
+   "subtotal": 99768,
+   "tax": 9976,
+   "total": 109744
+  },
+  "image": {
+   "width": 3000,
+   "height": 4000
+  }
+ },
+ "message": null,
+ "_note": "印刷してiPhoneで撮影した写真（紙が90度回転・影とグレアあり）。パターン1。2026-08-20実測（撮影 06:36・コミット 514c457 06:47。当初 2026-08-19 と誤記）",
+ "_timings": {
+  "ocrMs": 38629,
+  "totalMs": 41740,
+  "attempts": 1
+ }
+}

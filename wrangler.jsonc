@@ -1,0 +1,43 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "space-ocr-demo",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-18",
+
+  // 永続ルール: プレビューURLは発行しない（Cloudflare Access をバイパスされるため）
+  "preview_urls": false,
+
+  // nodejs_compat は入れない。
+  // このデモが使うのは Web Crypto / fetch / TextEncoder / btoa / atob だけで、
+  // すべて Workers 標準。公開サンプルに不要な互換フラグを持ち込まない。
+
+  "observability": { "enabled": true },
+
+  // 静的UI。ここに置いたファイルは全世界に公開される前提で扱う。
+  // /api/* はアセットに存在しないので Worker の fetch に落ちる。
+  "assets": { "directory": "./public" },
+
+  // 非秘密の設定値のみ。スプレッドシートIDは推測不能な識別子なのでシークレット扱いにする。
+  "vars": {
+    "OCR_ENDPOINT": "https://api.space-ocr.com/ocr/fields",
+    // 同期OCRの待機上限は API契約 v2.7（2026-08-21）で 110秒 → 180秒 に引き上げられている。
+    // 以前この値を60秒にしていたとき、まだ生きているコールを見切って再送し、
+    // 待ち時間が倍・課金が2スキャン（1枚の納品書に2回課金）になった。実測の応答は 24〜39秒。
+    // 余裕を見て120秒まで待ち、1回のコールを最後まで見届ける。
+    // ブラウザ側（public/app.js の CLIENT_TIMEOUT_MS）は必ずこれより長くする。
+    "OCR_TIMEOUT_MS": "120000",
+    // 自動リトライはしない。タイムアウトで再送すると、上の二重課金を自動で繰り返すことになるため。
+    // 502 / 504 は課金が自動返金されるので、失敗したら画面から手で押し直す運用にする。
+    "OCR_MAX_RETRY": "0",
+    "MAX_IMAGE_BYTES": "20000000",
+    "TOLERANCE_YEN": "1",
+    "ORDERS_RANGE": "'発注データ'!A2:F",
+    "REGISTER_RANGE": "'登録'!A1",
+    "REVIEW_RANGE": "'要確認'!A1"
+  }
+
+  // === 以下は wrangler secret put で個別投入する。ここには絶対に書かない ===
+  // SPACE_OCR_API_KEY           : spocr_...
+  // GOOGLE_SERVICE_ACCOUNT_JSON : サービスアカウントJSON全文を1行
+  // GOOGLE_SHEET_ID             : デモ用スプレッドシートのID
+}

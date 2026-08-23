@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>納品書OCRデモ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="app-header">
+    <h1>納品書OCRデモ</h1>
+    <p class="app-sub">写真から納品書を読み取り、検算・突合のうえ Google Sheets に登録します</p>
+  </header>
+
+  <section class="card" aria-labelledby="upload-heading">
+    <h2 id="upload-heading">納品書を読み取る</h2>
+
+    <form id="ocr-form" novalidate>
+      <div class="field-row">
+        <label class="file-label" for="file-input">ファイルを選択</label>
+        <input type="file" id="file-input" accept="image/*">
+        <span id="file-name" class="file-name">未選択</span>
+      </div>
+
+      <dl class="meta-list" id="image-meta" hidden>
+        <div class="meta-row">
+          <dt>元画像</dt>
+          <dd id="meta-original">—</dd>
+        </div>
+        <div class="meta-row">
+          <dt>送信サイズ</dt>
+          <dd id="meta-send">—</dd>
+        </div>
+      </dl>
+
+      <p id="resize-error" class="error-text" hidden></p>
+
+      <div class="thumb-wrap" id="thumb-wrap" hidden>
+        <img id="thumb" class="thumb" alt="アップロードした納品書のサムネイル">
+      </div>
+
+      <div class="actions">
+        <button type="submit" id="submit-btn" disabled>読み取って登録する</button>
+      </div>
+
+      <div id="stage-indicator" class="stage" role="status" aria-live="polite" hidden>
+        <span class="stage-dot" aria-hidden="true">●</span>
+        <span id="stage-text"></span>
+      </div>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="replay-heading">
+    <h2 id="replay-heading">保存済み応答で確認（スキャン消費ゼロ）</h2>
+    <p class="app-sub">space ocr は呼ばず、Sheets にも書き込みません。保存済みの応答 JSON で検算・突合の結果と、登録される予定の行を表示します。</p>
+
+    <form id="replay-form" novalidate>
+      <div class="field-row">
+        <label class="file-label" for="replay-json">応答 JSON を選択</label>
+        <input type="file" id="replay-json" accept=".json,application/json">
+        <span id="replay-json-name" class="file-name">未選択</span>
+      </div>
+      <div class="field-row">
+        <label class="file-label" for="replay-image">元画像を選択（任意）</label>
+        <input type="file" id="replay-image" accept="image/*">
+        <span id="replay-image-name" class="file-name">未選択（枠は表示されません）</span>
+      </div>
+      <div class="actions">
+        <button type="submit" id="replay-btn" disabled>保存済み応答で確認する</button>
+      </div>
+    </form>
+  </section>
+
+  <div id="fatal-error" class="error-box" role="alert" hidden>
+    <strong id="fatal-error-title" class="error-title"></strong>
+    <div id="fatal-error-detail" class="error-detail"></div>
+    <div id="fatal-error-meta" class="error-meta"></div>
+  </div>
+
+  <section class="card" id="result" hidden>
+
+    <div class="block">
+      <h2>確認画面</h2>
+      <ul class="legend" id="overlay-legend" aria-label="枠の色の意味">
+        <li><span class="legend-swatch legend-register" aria-hidden="true"></span>登録可</li>
+        <li><span class="legend-swatch legend-review" aria-hidden="true"></span>要確認</li>
+        <li><span class="legend-swatch legend-excluded" aria-hidden="true"></span>対象外</li>
+      </ul>
+      <div class="overlay-wrap" id="overlay-wrap" hidden>
+        <img id="overlay-img" alt="納品書の写真と判定枠">
+        <div id="overlay-boxes" aria-hidden="true"></div>
+      </div>
+      <p id="overlay-note" class="overlay-note" hidden></p>
+    </div>
+
+    <div class="block">
+      <h2>伝票</h2>
+      <dl class="kv-list" id="slip-kv"></dl>
+      <ul class="issue-list" id="slip-issues" hidden></ul>
+    </div>
+
+    <div class="block">
+      <h2>API健全性</h2>
+      <dl class="kv-list" id="health-kv"></dl>
+      <ul class="issue-list" id="notes-list" hidden></ul>
+    </div>
+
+    <div class="block">
+      <h2>明細</h2>
+      <div class="table-scroll">
+        <table id="rows-table">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">商品コード</th>
+              <th scope="col">品名</th>
+              <th scope="col">数量</th>
+              <th scope="col">単価</th>
+              <th scope="col">金額</th>
+              <th scope="col">検算</th>
+              <th scope="col">突合</th>
+              <th scope="col">判定</th>
+              <th scope="col">理由</th>
+            </tr>
+          </thead>
+          <tbody id="rows-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 id="sheets-heading">登録結果</h2>
+      <dl class="kv-list" id="sheets-kv"></dl>
+    </div>
+
+  </section>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>

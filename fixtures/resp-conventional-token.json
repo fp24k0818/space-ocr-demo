@@ -1,0 +1,806 @@
+{
+ "status": "success",
+ "data": {
+  "values": {
+   "slip_no": "DN-10490",
+   "items": [
+    {
+     "code": "ITM-201",
+     "name": "制御盤組立一式",
+     "qty": "一式",
+     "unit_price": "180,000",
+     "amount": "180,000"
+    },
+    {
+     "code": "ITM-202",
+     "name": "配線材 2sq 黒",
+     "qty": "30",
+     "unit_price": "340",
+     "amount": "10,200"
+    },
+    {
+     "code": "ITM-203",
+     "name": "端子台 20P",
+     "qty": "4",
+     "unit_price": "1,250",
+     "amount": "5,000"
+    }
+   ]
+  },
+  "cells": {
+   "slip_no": {
+    "box": {
+     "xmin": 105,
+     "ymin": 69,
+     "xmax": 169,
+     "ymax": 76
+    },
+    "quad": [
+     {
+      "x": 105,
+      "y": 69
+     },
+     {
+      "x": 169,
+      "y": 69
+     },
+     {
+      "x": 169,
+      "y": 76
+     },
+     {
+      "x": 105,
+      "y": 76
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "text_match": true,
+     "source": "token_id",
+     "match_ratio": 1,
+     "printed_text": "DN-10490",
+     "ocr_confidence": 0.9549
+    },
+    "normalized": {
+     "value": "DN-10490",
+     "type": "string",
+     "method": "deterministic"
+    }
+   },
+   "items[0].code": {
+    "box": {
+     "xmin": 47,
+     "ymin": 124,
+     "xmax": 91,
+     "ymax": 131
+    },
+    "quad": [
+     {
+      "x": 47,
+      "y": 124
+     },
+     {
+      "x": 91,
+      "y": 124
+     },
+     {
+      "x": 91,
+      "y": 131
+     },
+     {
+      "x": 47,
+      "y": 131
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "text_match": true,
+     "source": "token_id",
+     "match_ratio": 1,
+     "printed_text": "ITM-201",
+     "ocr_confidence": 0.9628
+    },
+    "normalized": {
+     "value": "ITM-201",
+     "type": "string",
+     "method": "deterministic"
+    }
+   },
+   "items[0].name": {
+    "box": {
+     "xmin": 140,
+     "ymin": 124,
+     "xmax": 220,
+     "ymax": 132
+    },
+    "quad": [
+     {
+      "x": 140,
+      "y": 124
+     },
+     {
+      "x": 220,
+      "y": 124
+     },
+     {
+      "x": 220,
+      "y": 132
+     },
+     {
+      "x": 140,
+      "y": 132
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "text_match": true,
+     "source": "token_id",
+     "match_ratio": 1,
+     "printed_text": "制御盤組立一式",
+     "ocr_confidence": 0.9551
+    }
+   },
+   "items[0].qty": {
+    "box": {
+     "xmin": 290,
+     "ymin": 124,
+     "xmax": 311,
+     "ymax": 132
+    },
+    "quad": [
+     {
+      "x": 290,
+      "y": 124
+     },
+     {
+      "x": 311,
+      "y": 124
+     },
+     {
+      "x": 311,
+      "y": 132
+     },
+     {
+      "x": 290,
+      "y": 132
+     }
+    ],
+    "verified": false,
+    "review": {
+     "reasons": [
+      "type_mismatch"
+     ]
+    },
+    "evidence": {
+     "text_match": true,
+     "source": "token_id",
+     "match_ratio": 1,
+     "printed_text": "一式",
+     "ocr_confidence": 0.9761
+    },
+    "normalized": {
+     "value": null,
+     "error": "conventional_token",
+     "type": "integer",
+     "method": "deterministic"
+    }
+   },
+   "items[0].unit_price": {
+    "box": {
+     "xmin": 364,
+     "ymin": 125,
+     "xmax": 410,
+     "ymax": 131
+    },
+    "quad": [
+     {
+      "x": 364,
+      "y": 125
+     },
+     {
+      "x": 410,
+      "y": 125
+     },
+     {
+      "x": 410,
+      "y": 131
+     },
+     {
+      "x": 364,
+      "y": 131
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "text_match": true,
+     "source": "token_id",
+     "match_ratio": 1,
+     "printed_text": "180,000",
+     "ocr_confidence": 0.9927
+    },
+    "normalized": {
+     "value": 180000,
+     "type": "number",
+     "method": "deterministic"
+    }
+   },
+   "items[0].amount": {
+    "box": {
+     "xmin": 473,
+     "ymin": 124,
+     "xmax": 520,
+     "ymax": 131
+    },
+    "quad": [
+     {
+      "x": 473,
+      "y": 124
+     },
+     {
+      "x": 520,
+      "y": 124
+     },
+     {
+      "x": 520,
+      "y": 131
+     },
+     {
+      "x": 473,
+      "y": 131
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "text_match": true,
+     "source": "token_id",
+     "match_ratio": 1,
+     "printed_text": "180,000",
+     "ocr_confidence": 0.9931
+    },
+    "normalized": {
+     "value": 180000,
+     "type": "number",
+     "method": "deterministic"
+    }
+   },
+   "items[0]": {
+    "box": {
+     "xmin": 47,
+     "ymin": 124,
+     "xmax": 520,
+     "ymax": 132
+    },
+    "quad": [
+     {
+      "x": 47,
+      "y": 124
+     },
+     {
+      "x": 520,
+      "y": 124
+     },
+     {
+      "x": 520,
+      "y": 132
+     },
+     {
+      "x": 47,
+      "y": 132
+     }
+    ],
+    "verified": null,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1
+    }
+   },
+   "items[1].code": {
+    "box": {
+     "xmin": 47,
+     "ymin": 147,
+     "xmax": 93,
+     "ymax": 153
+    },
+    "quad": [
+     {
+      "x": 47,
+      "y": 147
+     },
+     {
+      "x": 93,
+      "y": 147
+     },
+     {
+      "x": 93,
+      "y": 153
+     },
+     {
+      "x": 47,
+      "y": 153
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "text_match": true,
+     "source": "token_id",
+     "match_ratio": 1,
+     "printed_text": "ITM-202",
+     "ocr_confidence": 0.9748
+    },
+    "normalized": {
+     "value": "ITM-202",
+     "type": "string",
+     "method": "deterministic"
+    }
+   },
+   "items[1].name": {
+    "box": {
+     "xmin": 139,
+     "ymin": 147,
+     "xmax": 212,
+     "ymax": 154
+    },
+    "quad": [
+     {
+      "x": 139,
+      "y": 147
+     },
+     {
+      "x": 212,
+      "y": 147
+     },
+     {
+      "x": 212,
+      "y": 154
+     },
+     {
+      "x": 139,
+      "y": 154
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "text_match": true,
+     "source": "token_id",
+     "match_ratio": 1,
+     "printed_text": "配線材2sq黒",
+     "ocr_confidence": 0.8573
+    }
+   },
+   "items[1].qty": {
+    "box": {
+     "xmin": 298,
+     "ymin": 147,
+     "xmax": 311,
+     "ymax": 152
+    },
+    "quad": [
+     {
+      "x": 298,
+      "y": 147
+     },
+     {
+      "x": 311,
+      "y": 147
+     },
+     {
+      "x": 311,
+      "y": 152
+     },
+     {
+      "x": 298,
+      "y": 152
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "text_match": true,
+     "source": "token_id",
+     "match_ratio": 1,
+     "printed_text": "30",
+     "ocr_confidence": 0.9782
+    },
+    "normalized": {
+     "value": 30,
+     "type": "integer",
+     "method": "deterministic"
+    }
+   },
+   "items[1].unit_price": {
+    "box": {
+     "xmin": 388,
+     "ymin": 147,
+     "xmax": 409,
+     "ymax": 153
+    },
+    "quad": [
+     {
+      "x": 388,
+      "y": 147
+     },
+     {
+      "x": 409,
+      "y": 147
+     },
+     {
+      "x": 409,
+      "y": 153
+     },
+     {
+      "x": 388,
+      "y": 153
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "text_match": true,
+     "source": "token_id",
+     "match_ratio": 1,
+     "printed_text": "340",
+     "ocr_confidence": 0.9889
+    },
+    "normalized": {
+     "value": 340,
+     "type": "number",
+     "method": "deterministic"
+    }
+   },
+   "items[1].amount": {
+    "box": {
+     "xmin": 482,
+     "ymin": 147,
+     "xmax": 521,
+     "ymax": 153
+    },
+    "quad": [
+     {
+      "x": 482,
+      "y": 147
+     },
+     {
+      "x": 521,
+      "y": 147
+     },
+     {
+      "x": 521,
+      "y": 153
+     },
+     {
+      "x": 482,
+      "y": 153
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "text_match": true,
+     "source": "token_id",
+     "match_ratio": 1,
+     "printed_text": "10,200",
+     "ocr_confidence": 0.9895
+    },
+    "normalized": {
+     "value": 10200,
+     "type": "number",
+     "method": "deterministic"
+    }
+   },
+   "items[1]": {
+    "box": {
+     "xmin": 47,
+     "ymin": 147,
+     "xmax": 521,
+     "ymax": 154
+    },
+    "quad": [
+     {
+      "x": 47,
+      "y": 147
+     },
+     {
+      "x": 521,
+      "y": 147
+     },
+     {
+      "x": 521,
+      "y": 154
+     },
+     {
+      "x": 47,
+      "y": 154
+     }
+    ],
+    "verified": null,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1
+    }
+   },
+   "items[2].code": {
+    "box": {
+     "xmin": 47,
+     "ymin": 168,
+     "xmax": 92,
+     "ymax": 174
+    },
+    "quad": [
+     {
+      "x": 47,
+      "y": 168
+     },
+     {
+      "x": 92,
+      "y": 168
+     },
+     {
+      "x": 92,
+      "y": 174
+     },
+     {
+      "x": 47,
+      "y": 174
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "text_match": true,
+     "source": "token_id",
+     "match_ratio": 1,
+     "printed_text": "ITM-203",
+     "ocr_confidence": 0.9767
+    },
+    "normalized": {
+     "value": "ITM-203",
+     "type": "string",
+     "method": "deterministic"
+    }
+   },
+   "items[2].name": {
+    "box": {
+     "xmin": 139,
+     "ymin": 168,
+     "xmax": 198,
+     "ymax": 175
+    },
+    "quad": [
+     {
+      "x": 139,
+      "y": 168
+     },
+     {
+      "x": 198,
+      "y": 168
+     },
+     {
+      "x": 198,
+      "y": 175
+     },
+     {
+      "x": 139,
+      "y": 175
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "text_match": true,
+     "source": "token_id",
+     "match_ratio": 1,
+     "printed_text": "端子台20P",
+     "ocr_confidence": 0.9615
+    }
+   },
+   "items[2].qty": {
+    "box": {
+     "xmin": 304,
+     "ymin": 169,
+     "xmax": 311,
+     "ymax": 174
+    },
+    "quad": [
+     {
+      "x": 304,
+      "y": 169
+     },
+     {
+      "x": 311,
+      "y": 169
+     },
+     {
+      "x": 311,
+      "y": 174
+     },
+     {
+      "x": 304,
+      "y": 174
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "text_match": true,
+     "source": "token_id",
+     "match_ratio": 1,
+     "printed_text": "4",
+     "ocr_confidence": 0.9798
+    },
+    "normalized": {
+     "value": 4,
+     "type": "integer",
+     "method": "deterministic"
+    }
+   },
+   "items[2].unit_price": {
+    "box": {
+     "xmin": 378,
+     "ymin": 169,
+     "xmax": 411,
+     "ymax": 174
+    },
+    "quad": [
+     {
+      "x": 378,
+      "y": 169
+     },
+     {
+      "x": 411,
+      "y": 169
+     },
+     {
+      "x": 411,
+      "y": 174
+     },
+     {
+      "x": 378,
+      "y": 174
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "text_match": true,
+     "source": "token_id",
+     "match_ratio": 1,
+     "printed_text": "1,250",
+     "ocr_confidence": 0.9902
+    },
+    "normalized": {
+     "value": 1250,
+     "type": "number",
+     "method": "deterministic"
+    }
+   },
+   "items[2].amount": {
+    "box": {
+     "xmin": 488,
+     "ymin": 169,
+     "xmax": 521,
+     "ymax": 174
+    },
+    "quad": [
+     {
+      "x": 488,
+      "y": 169
+     },
+     {
+      "x": 521,
+      "y": 169
+     },
+     {
+      "x": 521,
+      "y": 174
+     },
+     {
+      "x": 488,
+      "y": 174
+     }
+    ],
+    "verified": true,
+    "review": null,
+    "evidence": {
+     "text_match": true,
+     "source": "token_id",
+     "match_ratio": 1,
+     "printed_text": "5,000",
+     "ocr_confidence": 0.9827
+    },
+    "normalized": {
+     "value": 5000,
+     "type": "number",
+     "method": "deterministic"
+    }
+   },
+   "items[2]": {
+    "box": {
+     "xmin": 47,
+     "ymin": 168,
+     "xmax": 521,
+     "ymax": 175
+    },
+    "quad": [
+     {
+      "x": 47,
+      "y": 168
+     },
+     {
+      "x": 521,
+      "y": 168
+     },
+     {
+      "x": 521,
+      "y": 175
+     },
+     {
+      "x": 47,
+      "y": 175
+     }
+    ],
+    "verified": null,
+    "review": null,
+    "evidence": {
+     "source": "token_id",
+     "match_ratio": 1
+    }
+   }
+  },
+  "review": {
+   "unit": "field",
+   "declared": 16,
+   "returned": 16,
+   "boxed": 16,
+   "verified": 15,
+   "flagged": [
+    {
+     "path": "items[0].qty",
+     "reasons": [
+      "type_mismatch"
+     ]
+    }
+   ],
+   "by_reason": {
+    "type_mismatch": 1
+   }
+  },
+  "normalized": {
+   "slip_no": "DN-10490",
+   "items": [
+    {
+     "code": "ITM-201",
+     "qty": null,
+     "unit_price": 180000,
+     "amount": 180000
+    },
+    {
+     "code": "ITM-202",
+     "qty": 30,
+     "unit_price": 340,
+     "amount": 10200
+    },
+    {
+     "code": "ITM-203",
+     "qty": 4,
+     "unit_price": 1250,
+     "amount": 5000
+    }
+   ]
+  },
+  "image": {
+   "width": 1240,
+   "height": 1754
+  }
+ },
+ "message": null,
+ "_note": "数量列に「一式」を1行含む表を生成して1コール（2026-08-21・エンジンv83）。qty に type:\"integer\" を宣言。画像は fixtures/conventional-token-test.png / 生成元は tools/conventional-token-test.html"
+}

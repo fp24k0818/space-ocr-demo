@@ -1,0 +1,617 @@
+/* 納品書OCRデモ — スタイル（ビルドなし・外部CDN不使用） */
+
+:root {
+  color-scheme: light dark;
+
+  --color-bg: #f4f5f7;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f0f1f4;
+  --color-border: #d7dae0;
+  --color-text: #1c2024;
+  --color-text-muted: #5b6270;
+  --color-accent: #2563eb;
+  --color-accent-contrast: #ffffff;
+
+  --color-ok-bg: #e6f4ea;
+  --color-ok-border: #a6d8b4;
+  --color-ok-text: #1e5b34;
+
+  --color-ng-bg: #fdecec;
+  --color-ng-border: #f2b8b8;
+  --color-ng-text: #8a1f1f;
+
+  --color-excluded-bg: #f0f1f4;
+  --color-excluded-border: #d7dae0;
+  --color-excluded-text: #5b6270;
+
+  --color-warn-text: #8a6d1f;
+  --color-block-text: #8a1f1f;
+
+  /* 判定色を背景にしたバッジの文字色。ダークでは判定色が淡くなるので暗い文字に切り替える */
+  --color-badge-text: #ffffff;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", Meiryo, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #16181d;
+    --color-surface: #1f2228;
+    --color-surface-muted: #262a31;
+    --color-border: #383d47;
+    --color-text: #e7e9ec;
+    --color-text-muted: #a3aab5;
+    --color-accent: #5b8def;
+    --color-accent-contrast: #0b1220;
+
+    --color-ok-bg: #163524;
+    --color-ok-border: #2c6a45;
+    --color-ok-text: #8fd6a6;
+
+    --color-ng-bg: #3a1f1f;
+    --color-ng-border: #7a3a3a;
+    --color-ng-text: #f2a8a8;
+
+    --color-excluded-bg: #262a31;
+    --color-excluded-border: #383d47;
+    --color-excluded-text: #a3aab5;
+
+    --color-warn-text: #d8bd6a;
+    --color-block-text: #f2a8a8;
+
+    --color-badge-text: #16181d;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+.app-header {
+  margin-bottom: 20px;
+}
+
+.app-header h1 {
+  font-size: 1.4rem;
+  margin: 0 0 4px;
+}
+
+.app-sub {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.card h2 {
+  font-size: 1.05rem;
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.block + .block {
+  margin-top: 24px;
+}
+
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.field-row {
+  position: relative;
+}
+
+.file-label {
+  display: inline-flex;
+  cursor: pointer;
+  align-items: center;
+  padding: 8px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface-muted);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+/* HTML の hidden 属性を常に尊重する。
+   .stage { display: flex } のようなクラス側の display 指定が hidden より優先されると、
+   隠したい要素が表示されたまま残る（実際にステータス行が出たままになっていた）。 */
+[hidden] {
+  display: none !important;
+}
+
+/* file input はラベルをボタンとして使うので視覚的に隠す。
+   display: none にするとキーボード操作とスクリーンリーダーから外れるため、
+   サイズを潰して残す（選択したファイル名は #file-name に自前で表示している）。 */
+input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* input が見えないので、フォーカスはラベル側に見せる */
+input[type="file"]:focus-visible + .file-name {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.file-name {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  word-break: break-all;
+}
+
+.meta-list {
+  margin: 8px 0 4px;
+  font-size: 0.9rem;
+}
+
+.meta-row {
+  display: flex;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.meta-row dt {
+  color: var(--color-text-muted);
+  min-width: 5.5em;
+  flex-shrink: 0;
+}
+
+.meta-row dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.thumb-wrap {
+  margin: 12px 0;
+}
+
+.thumb {
+  display: block;
+  max-width: 240px;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+
+.actions {
+  margin: 16px 0 8px;
+}
+
+button {
+  font: inherit;
+}
+
+#submit-btn,
+#replay-btn {
+  appearance: none;
+  border: none;
+  border-radius: 6px;
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#submit-btn:disabled,
+#replay-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+.stage-dot {
+  color: var(--color-accent);
+}
+
+.error-text {
+  color: var(--color-block-text);
+  font-size: 0.88rem;
+  margin: 4px 0 8px;
+}
+
+.error-box {
+  background: var(--color-ng-bg);
+  border: 1px solid var(--color-ng-border);
+  color: var(--color-ng-text);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+
+.error-title {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.error-detail {
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.error-meta {
+  font-size: 0.78rem;
+  opacity: 0.85;
+  margin-top: 6px;
+  word-break: break-all;
+}
+
+/* --- 定義リスト（伝票 / API健全性 / 登録結果） --- */
+
+.kv-list {
+  display: grid;
+  grid-template-columns: minmax(7em, max-content) 1fr;
+  row-gap: 6px;
+  column-gap: 12px;
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.kv-list dt {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.kv-list dd {
+  margin: 0;
+  word-break: break-word;
+}
+
+.issue-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.issue-list li {
+  font-size: 0.85rem;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+}
+
+.issue-warn {
+  color: var(--color-warn-text);
+}
+
+.issue-block {
+  color: var(--color-block-text);
+  font-weight: 600;
+}
+
+.note-path {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.note-desc {
+  margin-top: 2px;
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+/* --- 明細テーブル --- */
+
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+#rows-table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 760px;
+  font-size: 0.86rem;
+}
+
+#rows-table th,
+#rows-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+  white-space: normal;
+}
+
+#rows-table thead th {
+  background: var(--color-surface-muted);
+  position: sticky;
+  top: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#rows-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.empty-cell {
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.state-cell {
+  font-weight: 600;
+}
+
+tr.row-ok .state-cell {
+  color: var(--color-ok-text);
+}
+
+tr.row-ng {
+  background: var(--color-ng-bg);
+}
+
+tr.row-ng .state-cell {
+  color: var(--color-ng-text);
+}
+
+tr.row-excluded {
+  color: var(--color-excluded-text);
+}
+
+tr.row-excluded .state-cell {
+  color: var(--color-excluded-text);
+}
+
+/* --- 確認画面（判定枠のオーバーレイ） --- */
+/* 枠の色は 登録可=緑 / 要確認=赤 / 対象外=灰（破線）。表のバッジと凡例も同じトークンを使う */
+
+.legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 0 10px;
+  padding: 0;
+  font-size: 0.86rem;
+  color: var(--color-text-muted);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid;
+  border-radius: 3px;
+}
+
+.legend-register {
+  border-color: var(--color-ok-text);
+}
+
+.legend-review {
+  border-color: var(--color-ng-text);
+}
+
+.legend-excluded {
+  border-color: var(--color-excluded-text);
+  border-style: dashed;
+}
+
+/* 入れ物の幅は JS が画像の実寸（naturalWidth）を上限に設定する。
+   inline-block ＋ img の max-width:100% だと幅の計算が循環して 0 になるため、
+   block にして画像側を width:100% にし、入れ物と画像の矩形を常に一致させる（枠の % 配置の基準） */
+.overlay-wrap {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+#overlay-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 枠の層。画像と同じ矩形に重ね、枠だけがマウスを受ける */
+#overlay-boxes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ovl-box {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid;
+  pointer-events: auto;
+}
+
+.ovl-register {
+  border-color: var(--color-ok-text);
+}
+
+.ovl-review {
+  border-color: var(--color-ng-text);
+}
+
+.ovl-excluded {
+  border-color: var(--color-excluded-text);
+  border-style: dashed;
+}
+
+.ovl-box.is-active {
+  border-width: 3px;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7);
+}
+
+.ovl-register.is-active {
+  background: rgba(30, 91, 52, 0.18);
+}
+
+.ovl-review.is-active {
+  background: rgba(138, 31, 31, 0.18);
+}
+
+.ovl-excluded.is-active {
+  background: rgba(91, 98, 112, 0.18);
+}
+
+.ovl-badge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  min-width: 1.4em;
+  padding: 0 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--color-badge-text);
+  border-radius: 0 0 3px 0;
+}
+
+.ovl-register .ovl-badge {
+  background: var(--color-ok-text);
+}
+
+.ovl-review .ovl-badge {
+  background: var(--color-ng-text);
+}
+
+.ovl-excluded .ovl-badge {
+  background: var(--color-excluded-text);
+}
+
+.overlay-note {
+  margin: 8px 0 0;
+  font-size: 0.86rem;
+  color: var(--color-text-muted);
+}
+
+/* 表側: 行番号バッジ・座標なしの印・印字の添え書き・ホバーの強調 */
+
+.row-badge {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 6px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-badge-text);
+  background: var(--color-text-muted);
+}
+
+.badge-register {
+  background: var(--color-ok-text);
+}
+
+.badge-review {
+  background: var(--color-ng-text);
+}
+
+.badge-excluded {
+  background: var(--color-excluded-text);
+}
+
+.nobox {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  font-size: 0.74rem;
+  font-weight: 400;
+  border: 1px dashed var(--color-excluded-border);
+  border-radius: 4px;
+  color: var(--color-excluded-text);
+  white-space: nowrap;
+}
+
+.printed {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--color-text-muted);
+}
+
+#rows-table tbody tr.is-active td {
+  background: var(--color-surface-muted);
+}
+
+@media (max-width: 520px) {
+  .app {
+    padding: 16px 10px 48px;
+  }
+  .card {
+    padding: 14px;
+  }
+  .kv-list {
+    grid-template-columns: 1fr;
+    row-gap: 2px;
+  }
+  .kv-list dt {
+    margin-top: 8px;
+  }
+}
