@@ -10,3 +10,9 @@ service-account*.json
 納品書_印刷用*.pdf
 photos/
 demo-raw.mov
+
+# 鍵を置くファイルは git に入れない（.env・.dev.vars の仲間。見本の .env.example と .dev.vars.example は入れてよい）
+.env.*
+!.env.example
+.dev.vars.*
+!.dev.vars.example
